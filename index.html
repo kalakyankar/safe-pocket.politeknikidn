@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafePocket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #896C6C 0%, #EEE6CA 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(to top, #896C6C, #EEE6CA);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .balance-card {
+            background: linear-gradient(120deg, #DEDED1 0%, #E5BEB5 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .balance-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .balance-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .balance-date {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h3 {
+            color: #896C6C;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #E5BEB5;
+            box-shadow: 0 0 0 2px rgba(79, 172, 254, 0.2);
+            outline: none;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #E5BEB5, #896C6C);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-date {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .history-amount {
+            font-weight: 600;
+        }
+
+        .history-deposit {
+            color: #73AF6F;
+        }
+
+        .history-withdraw {
+            color: #D34E4E;
+        }
+
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #E5BEB5, #896C6C);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 600px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .balance-amount {
+                font-size: 2.5rem;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SafePocket</h1>
+            <p>Little savings, lasting impact.</p>
+        </header>
+
+        <div class="main-content">
+            <div class="balance-card">
+                <h2>Total Tabungan</h2>
+                <div class="balance-amount">Rp <span id="totalBalance">0</span></div>
+                <div class="balance-date" id="currentDate"></div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Tambah Tabungan</h3>
+                    <form id="savingsForm">
+                        <div class="form-group">
+                            <label for="amount">Jumlah Uang</label>
+                            <input type="number" id="amount" class="form-control" placeholder="Masukkan jumlah" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Keterangan (Opsional)</label>
+                            <input type="text" id="description" class="form-control" placeholder="Contoh: Uang Bulanan">
+                        </div>
+                        <button type="submit" class="btn btn-block">Tambah Tabungan</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Target Menabung</h3>
+                    <div class="form-group">
+                        <label for="targetAmount">Target Tabungan</label>
+                        <input type="number" id="targetAmount" class="form-control" placeholder="Masukkan target tabungan" min="1">
+                    </div>
+                    <button id="setTargetBtn" class="btn btn-block">Atur Target</button>
+                    
+                    <div class="progress-container" id="targetContainer" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress" id="progressBar"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span>Progress</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-text">
+                            <span id="currentProgress">Rp 0</span>
+                            <span id="targetProgress">/ Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Riwayat Tabungan</h3>
+                <div class="history-list" id="historyList">
+                    
+                    <div class="history-item">
+                        <div>
+                            <div>Belum ada riwayat</div>
+                            <div class="history-date">-</div>
+                        </div>
+                        <div class="history-amount">Rp 0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 SafePocket</p>
+        </footer>
+    </div>
+
+    <script>
+        
+        let savingsData = {
+            balance: 0,
+            history: [],
+            target: 0
+        };
+
+        const totalBalanceEl = document.getElementById('totalBalance');
+        const currentDateEl = document.getElementById('currentDate');
+        const savingsForm = document.getElementById('savingsForm');
+        const amountInput = document.getElementById('amount');
+        const descriptionInput = document.getElementById('description');
+        const historyList = document.getElementById('historyList');
+        const targetAmountInput = document.getElementById('targetAmount');
+        const setTargetBtn = document.getElementById('setTargetBtn');
+        const targetContainer = document.getElementById('targetContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const currentProgress = document.getElementById('currentProgress');
+        const targetProgress = document.getElementById('targetProgress');
+
+        function formatDate(date) {
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            return date.toLocaleDateString('id-ID', options);
+        }
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('id-ID').format(amount);
+        }
+
+        function updateBalanceDisplay() {
+            totalBalanceEl.textContent = formatMoney(savingsData.balance);
+            
+        
+            if (savingsData.target > 0) {
+                const progress = Math.min((savingsData.balance / savingsData.target) * 100, 100);
+                progressBar.style.width = `${progress}%`;
+                progressPercent.textContent = `${Math.round(progress)}%`;
+                currentProgress.textContent = `Rp ${formatMoney(savingsData.balance)}`;
+                targetProgress.textContent = `/ Rp ${formatMoney(savingsData.target)}`;
+            }
+        }
+
+        function updateHistoryDisplay() {
+            if (savingsData.history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="history-item">
+                        <div>
+                            <div>Belum ada riwayat</div>
+                            <div class="history-date">-</div>
+                        </div>
+                        <div class="history-amount">Rp 0</div>
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = '';
+            savingsData.history.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                const amountClass = item.type === 'deposit' ? 'history-deposit' : 'history-withdraw';
+                
+                historyItem.innerHTML = `
+                    <div>
+                        <div>${item.description || 'Tabungan'}</div>
+                        <div class="history-date">${item.date}</div>
+                    </div>
+                    <div class="history-amount ${amountClass}">${item.type === 'deposit' ? '+' : '-'} Rp ${formatMoney(item.amount)}</div>
+                `;
+                
+                historyList.appendChild(historyItem);
+            });
+        }
+
+      
+        function saveData() {
+            localStorage.setItem('savingsData', JSON.stringify(savingsData));
+        }
+
+      
+        function loadData() {
+            const savedData = localStorage.getItem('savingsData');
+            if (savedData) {
+                savingsData = JSON.parse(savedData);
+            }
+            
+            updateBalanceDisplay();
+            updateHistoryDisplay();
+            
+           
+            if (savingsData.target > 0) {
+                targetAmountInput.value = savingsData.target;
+                targetContainer.style.display = 'block';
+            }
+        }
+
+       
+        savingsForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const amount = parseInt(amountInput.value);
+            const description = descriptionInput.value;
+            
+            if (amount <= 0) {
+                alert('Masukkan jumlah yang valid');
+                return;
+            }
+            
+           
+            savingsData.balance += amount;
+            savingsData.history.unshift({
+                type: 'deposit',
+                amount: amount,
+                description: description,
+                date: formatDate(new Date())
+            });
+            
+            
+            updateBalanceDisplay();
+            updateHistoryDisplay();
+            
+            
+            saveData();
+            
+           
+            amountInput.value = '';
+            descriptionInput.value = '';
+            
+           
+            alert(`Berhasil menambahkan Rp ${formatMoney(amount)} ke tabungan!`);
+        });
+
+        setTargetBtn.addEventListener('click', function() {
+            const targetAmount = parseInt(targetAmountInput.value);
+            
+            if (targetAmount <= 0) {
+                alert('Masukkan target yang valid');
+                return;
+            }
+            
+            savingsData.target = targetAmount;
+            targetContainer.style.display = 'block';
+            updateBalanceDisplay();
+            saveData();
+            
+            alert(`Target tabungan telah diatur menjadi Rp ${formatMoney(targetAmount)}`);
+        });
+
+       
+        currentDateEl.textContent = formatDate(new Date());
+        loadData();
+    </script>
+</body>
+</html>
